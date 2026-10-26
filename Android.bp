@@ -21572,7 +21572,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "vendor.oplus.hardware.subsys-V5-ndk",
-                "vendor.oplus.hardware.subsys_radio-V1-ndk",
+                "vendor.oplus.hardware.subsys_radio-V1-ndk_compat",
                 "libradioapis",
                 "libipcapis",
                 "libipc-framework",
