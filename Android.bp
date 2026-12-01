@@ -10881,7 +10881,7 @@ cc_prebuilt_library_shared {
                 "libwfdcommonutils",
                 "libwfdconfigutils",
                 "libui",
-                "libmmparser_lite",
+                "libwfdparserlite",
                 "libmmrtpdecoder",
                 "libcutils",
                 "libwfddisplayconfig",
@@ -10966,10 +10966,10 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libandroid_runtime",
-                "libgui",
                 "libui",
-                "libbinder",
                 "libinput",
+                "libbinder",
+                "libgui",
                 "libnativehelper",
                 "libutils",
                 "liblog",
@@ -10977,6 +10977,34 @@ cc_prebuilt_library_shared {
                 "android.hardware.graphics.common@1.0",
                 "android.hardware.graphics.bufferqueue@1.0",
                 "android.hardware.graphics.bufferqueue@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libwfdparserlite",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libwfdparserlite.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libmmosal",
                 "libc++",
                 "libc",
                 "libm",
@@ -11875,6 +11903,7 @@ cc_prebuilt_library_shared {
                 "proprietary/odm/lib64/liboplus_service.so",
             ],
             shared_libs: [
+                "libprotobuf-cpp-lite-21.12-vendorcompat",
                 "liblog",
                 "libsnsapi",
                 "libqsh",
@@ -11887,7 +11916,6 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "android.hardware.sensors@2.0",
                 "android.hardware.sensors@2.0-ScopedWakelock",
-                "libprotobuf-cpp-lite-21.12-vendorcompat",
                 "libc++",
                 "libc",
                 "libm",
@@ -14330,17 +14358,16 @@ cc_prebuilt_binary {
                 "libcutils",
                 "libcrypto",
                 "libbinder",
+                "libbinder_ndk",
                 "libutils",
                 "libhidlbase",
                 "libhidltransport",
                 "libhwbinder",
                 "libbase",
-                "libnl",
                 "android.hardware.health@1.0",
                 "android.hardware.health@2.0",
-                "libbinder_ndk",
                 "vendor.oplus.hardware.charger-V1-ndk",
-                "libprotobuf-cpp-lite-21.7",
+                "libprotobuf-cpp-lite",
                 "libostatslog",
                 "android.hardware.health-V1-ndk",
                 "vendor.oplus.hardware.displaypanelfeature@1.0",
@@ -14527,7 +14554,6 @@ cc_prebuilt_binary {
                 "libolc_vnd",
                 "libsensorndkbridge",
                 "vendor.oplus.hardware.commondcs-V1-ndk",
-                "android.frameworks.stats-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -14545,12 +14571,12 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.oplus.hardware.charger-V11-service",
+    name: "vendor.oplus.hardware.charger-V12-service",
     owner: "oneplus",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/odm/bin/hw/vendor.oplus.hardware.charger-V11-service",
+                "proprietary/odm/bin/hw/vendor.oplus.hardware.charger-V12-service",
             ],
             shared_libs: [
                 "libcutils",
@@ -14564,11 +14590,14 @@ cc_prebuilt_binary {
                 "android.hardware.sensors@1.0",
                 "libsensorndkbridge",
                 "libm",
-                "vendor.oplus.hardware.charger-V11-ndk",
+                "vendor.oplus.hardware.charger-V12-ndk",
                 "vendor.oplus.hardware.osense.client-V1-ndk",
+                "vendor.oplus.hardware.stability.oplus_project-V3-ndk",
                 "libosenseaidlhalclient",
+                "android.frameworks.stats-V1-ndk",
                 "libjsoncpp",
                 "libGaiaClient_vnd",
+                "libcrypto",
                 "libc++",
                 "libc",
                 "libdl",
@@ -14594,6 +14623,7 @@ cc_prebuilt_binary {
             ],
             shared_libs: [
                 "vendor.oplus.hardware.cwb-V2-ndk",
+                "libhwbinder",
                 "libqservice",
                 "vendor.qti.hardware.display.postproc-V1-ndk",
                 "libdpaservice",
@@ -14602,7 +14632,6 @@ cc_prebuilt_binary {
                 "libhidlbase",
                 "libhidltransport",
                 "liblog",
-                "libhwbinder",
                 "libutils",
                 "libcutils",
                 "libhardware",
@@ -17369,6 +17398,8 @@ cc_prebuilt_library_shared {
                 "libbinder_ndk",
                 "liblog",
                 "libdmtpclient",
+                "libprotobuf-cpp-lite-21.12-vendorcompat",
+                "libdmtp-protos-lite",
                 "lib-virtual-modem-protos",
                 "vendor.oplus.hardware.communicationcenter-V2-ndk",
                 "qcrilInterfaces",
@@ -20657,7 +20688,6 @@ cc_prebuilt_library_shared {
                 "lib-imsvideocodec",
                 "libmediandk",
                 "libnativewindow",
-                "libion",
                 "libdmabufheap",
                 "lib-imsvtutils",
                 "libandroid",
@@ -20730,6 +20760,34 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libdiag_system",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libSurfaceUtil_jni",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libSurfaceUtil_jni.so",
+            ],
+            shared_libs: [
+                "libbinder",
+                "libgui",
+                "libnativehelper",
+                "libutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -20853,34 +20911,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libdpmframework",
                 "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libimscamera_jni",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/lib64/libimscamera_jni.so",
-            ],
-            shared_libs: [
-                "libnativehelper",
-                "libcutils",
-                "libutils",
-                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -21217,6 +21247,38 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcryptoapis",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libcryptoapis.so",
+            ],
+            shared_libs: [
+                "android.hardware.security.keymint-V3-ndk",
+                "vendor.oplus.hardware.cryptoeng-V1-ndk",
+                "liblog",
+                "libbase",
+                "libutils",
+                "libcrypto",
+                "libmindroid-framework",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libdmtp-protos-lite",
     owner: "oneplus",
     strip: {
@@ -21365,6 +21427,62 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libipc-framework",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libipc-framework.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libipcapis",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libipcapis.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libc",
+                "liblog",
+                "libprotobuf-cpp-lite-21.12-vendorcompat",
+                "libipc-framework",
+                "libradioapis",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libmindroid-app",
     owner: "oneplus",
     strip: {
@@ -21454,10 +21572,10 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "vendor.oplus.hardware.subsys-V5-ndk",
-                "vendor.oplus.hardware.subsys_radio-V9-ndk",
-                "libradio-service",
-                "libsubsys-service",
+                "vendor.oplus.hardware.subsys_radio-V1-ndk",
                 "libradioapis",
+                "libipcapis",
+                "libipc-framework",
                 "libsubsys-utils",
                 "libmindroid-framework",
                 "libhidlbase",
@@ -21470,40 +21588,6 @@ cc_prebuilt_library_shared {
                 "libdiag",
                 "libvasapi",
                 "libqdutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libradio-service",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libradio-service.so",
-            ],
-            shared_libs: [
-                "vendor.oplus.hardware.subsys-V5-ndk",
-                "vendor.oplus.hardware.subsys_radio-V9-ndk",
-                "libhidlbase",
-                "libmindroid-framework",
-                "libcutils",
-                "liblog",
-                "libutils",
-                "libz",
-                "libbinder_ndk",
-                "libsubsys-utils",
                 "libc++",
                 "libc",
                 "libm",
@@ -21659,38 +21743,6 @@ cc_prebuilt_library_shared {
                 "libselinux",
                 "libolc_vnd",
                 "libc++",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libsubsys-service",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libsubsys-service.so",
-            ],
-            shared_libs: [
-                "vendor.oplus.hardware.subsys-V5-ndk",
-                "libhidlbase",
-                "libmindroid-framework",
-                "libcutils",
-                "liblog",
-                "libutils",
-                "libbinder_ndk",
-                "libsubsys-utils",
-                "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -23461,7 +23513,6 @@ cc_prebuilt_binary {
                 "libosensenativeproxy_client",
                 "libolc_vnd",
                 "vendor.oplus.hardware.commondcs-V1-ndk",
-                "android.frameworks.stats-V1-ndk",
                 "vendor.oplus.hardware.touch-V1-ndk",
                 "android.hardware.biometrics.fingerprint-V3-ndk",
                 "android.hardware.biometrics.common-V3-ndk",
@@ -23577,10 +23628,10 @@ sh_binary {
 }
 
 install_symlink {
-    name: "system_ext_priv-app_ims_lib_arm64_libimscamera_jni_so",
+    name: "system_ext_priv-app_ims_lib_arm64_libSurfaceUtil_jni_so",
     system_ext_specific: true,
-    installed_location: "priv-app/ims/lib/arm64/libimscamera_jni.so",
-    symlink_target: "/system_ext/lib64/libimscamera_jni.so",
+    installed_location: "priv-app/ims/lib/arm64/libSurfaceUtil_jni.so",
+    symlink_target: "/system_ext/lib64/libSurfaceUtil_jni.so",
 }
 
 install_symlink {
