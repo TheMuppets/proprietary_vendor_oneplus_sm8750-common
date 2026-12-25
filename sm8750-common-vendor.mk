@@ -387,7 +387,6 @@ PRODUCT_PACKAGES += \
     libperipheral_client \
     libq-perflog \
     libqasr \
-    libqc2vppfilter \
     libqcbor \
     libqcc_file_agent \
     libqcc_sdk \

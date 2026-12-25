@@ -1,6 +1,15 @@
 on post-fs-data
     mkdir /data/vendor/olog 0777 system root
 
+on property:sys.boot_completed=1 && property:sys.radio.oplus.net_thread_burst=1
+    write /sys/kernel/tracing/kprobe_events "p:oplus_nd_tcp_sendmsg tcp_sendmsg
+p:oplus_nd_tcp_recvmsg tcp_recvmsg
+p:oplus_nd_udp_sendmsg udp_sendmsg
+p:oplus_nd_udp_recvmsg udp_recvmsg
+p:oplus_nd_udpv6_sendmsg udpv6_sendmsg
+p:oplus_nd_udpv6_recvmsg udpv6_recvmsg
+"
+
 on property:ro.boot.hardware=qcom && property:vendor.oplus.radio.subsys_daemon.restart=1
     stop qti-modem-daemon-0
     start qti-modem-daemon-0

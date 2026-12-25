@@ -2430,6 +2430,7 @@ cc_prebuilt_library_shared {
                 "libdmabufheap",
                 "android.frameworks.sensorservice-V1-ndk",
                 "libbinder_ndk",
+                "libsdmutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -4493,42 +4494,6 @@ cc_prebuilt_library_shared {
                 "libbinder_ndk",
                 "vendor.qti.hardware.qasr-V2-ndk",
                 "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libqc2vppfilter",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libqc2vppfilter.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libcodec2_vndk",
-                "libqcodec2_base",
-                "libqcodec2_basecodec",
-                "libqcodec2_utils",
-                "vendor.qti.hardware.vpp-V1-ndk",
-                "libbinder_ndk",
-                "vendor.qti.hardware.qconfig-V1-ndk",
-                "qti.video.utils.videobufferlayout",
-                "libjsoncpp",
                 "libc++",
                 "libc",
                 "libm",
@@ -21946,6 +21911,7 @@ cc_prebuilt_binary {
                 "android.hardware.contexthub-V3-ndk",
                 "libbase",
                 "libbinder_ndk",
+                "libcutils",
                 "liblog",
                 "libsnsapi",
                 "libqmi_cci",
