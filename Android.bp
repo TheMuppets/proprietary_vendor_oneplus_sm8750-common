@@ -19346,7 +19346,7 @@ cc_prebuilt_library_shared {
                 "libqmi_cci",
                 "libqmi_client_helper",
                 "libqmiservices",
-                "com.qualcomm.qti.dpm.api@1.0",
+                "com.qualcomm.qti.dpm.api@1.0_vendor",
                 "vendor.qti.hardware.dpmaidlservice-V1-ndk_vendor",
                 "libc++",
                 "libc",
